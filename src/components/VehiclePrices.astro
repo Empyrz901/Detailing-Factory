@@ -1,0 +1,12 @@
+---
+import { vehicleTypes } from "@/data/site";
+
+interface Props {
+  prices: Record<(typeof vehicleTypes)[number][0], number>;
+}
+
+const { prices } = Astro.props;
+---
+{vehicleTypes.map(([key, label]) => (
+  <span><small class="vehicle-label">{label}</small><strong>{prices[key]} CHF</strong></span>
+))}

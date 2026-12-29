@@ -1,14 +1,8 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SectionTitle from "@/components/SectionTitle.astro";
-import { ceramicPrices, exteriorPrices, interiorOptions, polishingPrices, whatsappUrl } from "@/data/site";
-
-const vehicles = [
-  ["citadine", "Citadine"],
-  ["berline", "Berline"],
-  ["suv", "SUV"],
-  ["grand_suv", "Grand SUV"]
-];
+import VehiclePrices from "@/components/VehiclePrices.astro";
+import { ceramicPrices, exteriorPrices, interiorOptions, polishingPrices, vehicleTypes, whatsappUrl } from "@/data/site";
 ---
 <BaseLayout title="Tarifs detailing automobile à Yverdon | Detailing Factory" description="Consultez les tarifs de lavage, nettoyage intérieur, polissage et protection céramique à Yverdon-les-Bains, selon le type de véhicule.">
   <section class="section tariff-hero">
@@ -26,12 +20,12 @@ const vehicles = [
       <div class="price-table wide">
         <div class="price-row head">
           <span>Prestation</span>
-          {vehicles.map(([, label]) => <span>{label}</span>)}
+          {vehicleTypes.map(([, label]) => <span>{label}</span>)}
         </div>
         {polishingPrices.map((row) => (
           <div class="price-row">
             <span><strong>{row.service}</strong><small>{row.detail}</small></span>
-            {vehicles.map(([key]) => <span><strong>{row[key]} CHF</strong></span>)}
+            <VehiclePrices prices={row} />
           </div>
         ))}
       </div>
@@ -41,6 +35,7 @@ const vehicles = [
         <div><span>2 éléments</span><strong>250 CHF</strong></div>
         <div><span>3 éléments</span><strong>300 CHF</strong></div>
       </div>
+      <div class="actions"><a class="button secondary" href="/polissage/">Comparer les étapes de polissage</a></div>
     </div>
   </section>
 
@@ -55,15 +50,16 @@ const vehicles = [
       <div class="price-table wide">
         <div class="price-row head">
           <span>Durée</span>
-          {vehicles.map(([, label]) => <span>{label}</span>)}
+          {vehicleTypes.map(([, label]) => <span>{label}</span>)}
         </div>
         {ceramicPrices.map((row) => (
           <div class="price-row">
             <span><strong>{row.duration}</strong></span>
-            {vehicles.map(([key]) => <span><strong>{row[key]} CHF</strong></span>)}
+            <VehiclePrices prices={row} />
           </div>
         ))}
       </div>
+      <div class="actions"><a class="button secondary" href="/protection/">Choisir une protection céramique</a></div>
     </div>
   </section>
 
@@ -127,6 +123,7 @@ const vehicles = [
       <div class="option-grid">
         {interiorOptions.map((option) => <article><h3>{option.name}</h3><strong>{option.price} CHF</strong></article>)}
       </div>
+      <div class="actions"><a class="button secondary" href="/interieur/">Découvrir le nettoyage intérieur</a></div>
     </div>
   </section>
 

@@ -3,24 +3,21 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import SectionTitle from "@/components/SectionTitle.astro";
 import { business, googleReviews } from "@/data/site";
 ---
-<BaseLayout title="Avis clients à Yverdon | Detailing Factory" description={`Detailing Factory est noté ${business.googleRating.replace(".", ",")}/5 sur Google d’après ${business.googleReviewCount} avis clients. Consultez les avis authentiques sur la fiche Google.`}>
+<BaseLayout title="Avis clients à Yverdon-les-Bains | Detailing Factory" description="Découvrez les avis clients de Detailing Factory à Yverdon-les-Bains, consultez la note sur Google et partagez votre expérience après votre visite.">
   <section class="section">
     <div class="section-inner">
-      <SectionTitle as="h1" eyebrow="Avis Google" title="Avis clients de Detailing Factory à Yverdon-les-Bains" text="Les évaluations sont consultables directement sur la fiche Google de l’établissement." />
+      <SectionTitle as="h1" eyebrow="Avis Google" title="Avis clients de Detailing Factory à Yverdon-les-Bains" text="Retrouvez ci-dessous une sélection de témoignages. La note actuelle et tous les avis sont disponibles sur notre fiche Google." />
       <div class="grid two">
         <article class="card">
-          <p class="eyebrow">Note Google</p>
-          <h2>{business.googleRating.replace(".", ",")} / 5</h2>
-          <p><strong>{business.googleReviewCount} avis clients publiés sur Google</strong></p>
-          <p>La note et le nombre d’avis correspondent aux informations de la fiche Google au 11 septembre 2026.</p>
+          <h2>Vous êtes passé à l’atelier ?</h2>
+          <p>Quelle prestation avez-vous choisie et qu’avez-vous pensé du résultat ? Sur notre fiche Google, sélectionnez « Donner un avis » pour partager votre expérience.</p>
           <div class="actions">
-            <a class="button" href={business.googleProfileUrl} target="_blank" rel="noopener">Lire les avis sur Google</a>
+            <a class="button" href={business.googleProfileUrl} target="_blank" rel="noopener">Ouvrir la fiche Google</a>
           </div>
         </article>
         <article class="card">
-          <h2>Des avis consultables à leur source</h2>
-          <p>Pour préserver le contexte et l’authenticité de chaque témoignage, les textes complets, les auteurs et les dates restent accessibles sur Google.</p>
-          <p>Vous pouvez également parcourir nos résultats réels de nettoyage intérieur et de correction de carrosserie.</p>
+          <h2>Avant et après l’intervention</h2>
+          <p>Comparez les photos prises au même endroit sur chaque véhicule pour voir le résultat du nettoyage intérieur ou du polissage de la carrosserie.</p>
           <div class="actions">
             <a class="button secondary" href="/realisations/">Voir les réalisations</a>
           </div>
@@ -29,7 +26,7 @@ import { business, googleReviews } from "@/data/site";
       <div class="grid three review-grid">
         {googleReviews.map((review) => (
           <article class="card review-card">
-            <p class="review-stars" aria-label={`${review.rating} étoiles sur 5`}><span aria-hidden="true">★★★★★</span></p>
+            <p class="review-stars"><span aria-hidden="true">{"★".repeat(review.rating)}</span><span class="sr-only">{review.rating} étoiles sur 5</span></p>
             <blockquote>« {review.text} »</blockquote>
             <p class="review-author"><strong>{review.author}</strong><span>Avis publié sur Google</span></p>
             <a href={business.googleProfileUrl} target="_blank" rel="noopener">Consulter la source</a>

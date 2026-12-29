@@ -45,7 +45,7 @@ const localBusinessSchema = {
   image: socialImageUrl.toString(),
   telephone: business.phoneDisplay,
   email: business.email,
-  priceRange: "CHF",
+  currenciesAccepted: "CHF",
   hasMap: business.mapUrl,
   address: {
     "@type": "PostalAddress",
@@ -60,10 +60,11 @@ const localBusinessSchema = {
     latitude: business.latitude,
     longitude: business.longitude
   },
-  areaServed: {
-    "@type": "AdministrativeArea",
-    name: business.area
-  },
+  areaServed: [
+    { "@type": "City", name: business.addressLocality },
+    { "@type": "Place", name: business.area },
+    { "@type": "AdministrativeArea", name: business.canton }
+  ],
   sameAs: [business.instagramUrl, business.googleProfileUrl],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
@@ -89,7 +90,7 @@ const nav = [
 ];
 
 const currentPath = Astro.url.pathname;
-const servicePaths = ["/prestations/", "/lavage-exterieur/", "/interieur/", "/polissage/", "/protection/"];
+const servicePaths = ["/prestations/", ...services.map(service => service.href)];
 const isCurrent = (href: string) => {
   if (href === "/") return currentPath === "/";
   if (href === "/prestations/") return servicePaths.some((path) => currentPath.startsWith(path));

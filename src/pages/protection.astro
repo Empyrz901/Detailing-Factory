@@ -1,7 +1,8 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import VehiclePrices from "@/components/VehiclePrices.astro";
 import SectionTitle from "@/components/SectionTitle.astro";
-import { ceramicPrices, whatsappUrl } from "@/data/site";
+import { ceramicPrices, vehicleTypes, whatsappUrl } from "@/data/site";
 ---
 <BaseLayout title="Protection céramique à Yverdon | Detailing Factory" description="Protection céramique automobile à Yverdon-les-Bains : préparation de la carrosserie, brillance, hydrophobie et formules de 1 à 3 ans.">
   <section class="section">
@@ -13,14 +14,11 @@ import { ceramicPrices, whatsappUrl } from "@/data/site";
         <span>Protection longue durée</span>
       </div>
       <div class="price-table wide">
-        <div class="price-row head"><span>Durée</span><span>Citadine</span><span>Berline</span><span>SUV</span><span>Grand SUV</span></div>
+        <div class="price-row head"><span>Durée</span>{vehicleTypes.map(([, label]) => <span>{label}</span>)}</div>
         {ceramicPrices.map((row) => (
           <div class="price-row">
             <span><strong>{row.duration}</strong></span>
-            <span><strong>{row.citadine} CHF</strong></span>
-            <span><strong>{row.berline} CHF</strong></span>
-            <span><strong>{row.suv} CHF</strong></span>
-            <span><strong>{row.grand_suv} CHF</strong></span>
+            <VehiclePrices prices={row} />
           </div>
         ))}
       </div>

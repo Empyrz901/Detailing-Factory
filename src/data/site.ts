@@ -1,7 +1,8 @@
 export const business = {
   name: "Detailing Factory",
   city: "Yverdon-les-Bains",
-  area: "Yverdon-les-Bains et alentours",
+  area: "Nord vaudois",
+  canton: "Vaud",
   serviceMode: "Prestations réalisées uniquement à l’atelier",
   phoneDisplay: "+41 77 901 09 32",
   whatsappNumber: "41779010932",
@@ -22,8 +23,6 @@ export const business = {
   locationImage: "/images/auto-center-yverdon.webp",
   instagram: "@detailing_factory_ch",
   instagramUrl: "https://www.instagram.com/detailing_factory_ch/",
-  googleRating: "5.0",
-  googleReviewCount: 3,
   googleProfileUrl: "https://share.google/eGgZ0DKjtitEFDzaH",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Detailing%20Factory%2C%20Avenue%20de%20Grandson%2043%2C%201400%20Yverdon-les-Bains"
 };
@@ -89,6 +88,13 @@ export const prestationLabels = {
   polissage: "Polissage",
   protection: "Protection céramique"
 };
+
+export const vehicleTypes = [
+  ["citadine", "Citadine"],
+  ["berline", "Berline"],
+  ["suv", "SUV"],
+  ["grand_suv", "Grand SUV"]
+] as const;
 
 export const polishingPrices = [
   { service: "Brillance express", detail: "Ravive l’éclat de la carrosserie", citadine: 300, berline: 350, suv: 400, grand_suv: 450 },
@@ -220,6 +226,18 @@ export const interiorGallery = [
 ];
 
 export const faqs = [
+  {
+    q: "Où déposer ma voiture pour un detailing dans le Nord vaudois ?",
+    a: `Déposez votre voiture sur rendez-vous à l’atelier, ${business.address}. Notre page Contact vous montre le bâtiment et vous permet de calculer votre itinéraire.`,
+    href: "/contact/",
+    linkText: "Voir l’accès à l’atelier"
+  },
+  {
+    q: "Puis-je obtenir une estimation avant de venir à Yverdon ?",
+    a: "Oui. Envoyez-nous le modèle de votre voiture et quelques photos par WhatsApp. Précisez les zones à traiter pour que nous puissions vous conseiller et estimer le prix avant votre déplacement.",
+    href: "/tarifs/",
+    linkText: "Consulter les tarifs par véhicule"
+  },
   {
     q: "Le polissage enlève-t-il toutes les rayures ?",
     a: "Non. Il corrige surtout les micro-rayures et défauts de surface. Les rayures profondes nécessitent une analyse avant confirmation."

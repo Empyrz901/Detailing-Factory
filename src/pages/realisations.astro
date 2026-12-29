@@ -8,7 +8,7 @@ import { interiorCases, interiorGallery, polishingCases, polishingGallery } from
 <BaseLayout title="Réalisations detailing à Yverdon | Avant après - Detailing Factory" description="Découvrez nos réalisations de detailing à Yverdon-les-Bains : polissage, corrections de carrosserie, nettoyage textile et résultats avant/après.">
   <section class="section">
     <div class="section-inner">
-      <SectionTitle as="h1" eyebrow="Réalisations" title="Des résultats réels" text="Chaque comparaison présente la même zone avant et après intervention. Utilisez le curseur pour observer le travail réalisé." />
+      <SectionTitle as="h1" eyebrow="Réalisations" title="Avant et après le detailing à Yverdon-les-Bains" text="Faites glisser le curseur pour comparer la même zone du véhicule avant et après le passage dans notre atelier du Nord vaudois." />
     </div>
   </section>
 
@@ -20,6 +20,7 @@ import { interiorCases, interiorGallery, polishingCases, polishingGallery } from
       </div>
       <h2 class="gallery-heading" id="galerie-polissage">Le polissage en images</h2>
       <PhotoGallery items={polishingGallery} labelledBy="galerie-polissage" />
+      <div class="actions"><a class="button secondary" href="/polissage/">Découvrir le polissage de carrosserie</a></div>
     </div>
   </section>
 
@@ -31,6 +32,7 @@ import { interiorCases, interiorGallery, polishingCases, polishingGallery } from
       </div>
       <h2 class="gallery-heading" id="galerie-interieur">Habitacles réalisés</h2>
       <PhotoGallery items={interiorGallery} labelledBy="galerie-interieur" />
+      <div class="actions"><a class="button secondary" href="/interieur/">Découvrir le nettoyage intérieur</a></div>
     </div>
   </section>
 </BaseLayout>

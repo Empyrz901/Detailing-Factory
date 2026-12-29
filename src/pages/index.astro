@@ -5,7 +5,7 @@ import BeforeAfter from "@/components/BeforeAfter.astro";
 import { business, services, cases, faqs, whatsappUrl } from "@/data/site";
 ---
 
-<BaseLayout>
+<BaseLayout description="Detailing auto à Yverdon-les-Bains, dans le canton de Vaud. Lavage extérieur, nettoyage intérieur, polissage et protection céramique à l’atelier sur rendez-vous.">
   <section class="hero home-hero">
     <div class="hero-layout">
       <div class="hero-inner">
@@ -55,7 +55,7 @@ import { business, services, cases, faqs, whatsappUrl } from "@/data/site";
       <SectionTitle
         eyebrow="Detailing automobile"
         title="Une préparation adaptée à chaque véhicule"
-        text="À Yverdon-les-Bains, nous intervenons sur rendez-vous après avoir identifié l’état du véhicule, vos priorités et le niveau de finition recherché."
+        text="Notre atelier de detailing se trouve à Yverdon-les-Bains, au cœur du Nord vaudois. Sur rendez-vous, nous examinons votre véhicule avec vous pour choisir les soins adaptés."
       />
       <div class="grid three editorial-grid">
         <article class="card">
@@ -89,13 +89,14 @@ import { business, services, cases, faqs, whatsappUrl } from "@/data/site";
       <SectionTitle
         eyebrow="Questions fréquentes"
         title="Questions sur le detailing automobile"
-        text="Quelques réponses pour choisir une prestation et obtenir une estimation cohérente avant votre rendez-vous."
+        text="Préparez votre visite à l’atelier et demandez une estimation avant de vous déplacer."
       />
       <div class="grid two faq-grid">
         {faqs.map((item) => (
           <article class="card">
             <h3>{item.q}</h3>
             <p>{item.a}</p>
+            {item.href && <a href={item.href}>{item.linkText}</a>}
           </article>
         ))}
       </div>
