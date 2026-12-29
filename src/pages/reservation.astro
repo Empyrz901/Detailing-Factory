@@ -6,21 +6,66 @@ import { whatsappUrl } from "@/data/site";
 <BaseLayout title="Réserver un detailing à Yverdon | Detailing Factory" description="Préparez votre demande de rendez-vous pour un lavage, nettoyage intérieur, polissage ou une protection céramique à Yverdon-les-Bains.">
   <section class="section">
     <div class="section-inner">
-      <SectionTitle as="h1" eyebrow="Rendez-vous" title="Préparer votre demande" text="Renseignez les informations utiles sur votre véhicule, puis poursuivez la conversation sur WhatsApp." />
-      <form class="card" action={whatsappUrl("Bonjour Detailing Factory, je souhaite prendre rendez-vous.")}>
+      <SectionTitle as="h1" eyebrow="Rendez-vous" title="Préparer votre demande" text="Renseignez les informations utiles sur votre véhicule, puis vérifiez et envoyez votre demande sur WhatsApp." />
+      <form class="card" data-reservation-form data-whatsapp-url={whatsappUrl("Bonjour Detailing Factory, je souhaite prendre rendez-vous.")} hidden>
         <div class="form-grid">
           <label class="field">Véhicule<input name="vehicule" placeholder="Ex. BMW Série 3" /></label>
           <label class="field">Prestation souhaitée<select name="prestation"><option>Lavage</option><option>Intérieur</option><option>Polissage</option><option>Protection céramique</option><option>Je ne sais pas</option></select></label>
           <label class="field">Date souhaitée<input name="date" type="date" /></label>
-          <label class="field">Téléphone<input name="telephone" placeholder="+41..." /></label>
-          <label class="field">Nom<input name="nom" /></label>
-          <label class="field">Email<input name="email" type="email" /></label>
+          <label class="field">Téléphone<input name="telephone" type="tel" autocomplete="tel" placeholder="+41..." /></label>
+          <label class="field">Nom<input name="nom" autocomplete="name" /></label>
+          <label class="field">Email<input name="email" type="email" autocomplete="email" /></label>
         </div>
         <label class="field" style="margin-top:14px">Message<textarea name="message" placeholder="État du véhicule, objectif, contraintes horaires..."></textarea></label>
+        <p>Les informations renseignées seront intégrées au message WhatsApp. Vous pourrez le relire, le modifier et ajouter vos photos avant de l’envoyer.</p>
         <div class="actions">
-          <a class="button" href={whatsappUrl("Bonjour Detailing Factory, je souhaite prendre rendez-vous. Voici mon véhicule et ma prestation souhaitée :")}>Continuer sur WhatsApp</a>
+          <button type="submit" class="button">Continuer sur WhatsApp</button>
         </div>
       </form>
+      <div class="card" data-reservation-fallback>
+        <p>Préparez votre demande directement sur WhatsApp.</p>
+        <a class="button" href={whatsappUrl("Bonjour Detailing Factory, je souhaite prendre rendez-vous.")}>Continuer sur WhatsApp</a>
+      </div>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const form = document.querySelector("[data-reservation-form]");
+  const fallback = document.querySelector("[data-reservation-fallback]");
+
+  if (form instanceof HTMLFormElement && form.dataset.whatsappUrl) {
+    const destination = form.dataset.whatsappUrl;
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const data = new FormData(form);
+      const read = (name: string) => String(data.get(name) ?? "").trim();
+      const date = read("date");
+      const fields = [
+        ["Véhicule", read("vehicule")],
+        ["Prestation souhaitée", read("prestation")],
+        ["Date souhaitée", date ? date.split("-").reverse().join(".") : ""],
+        ["Nom", read("nom")],
+        ["Téléphone", read("telephone")],
+        ["Email", read("email")],
+        ["Message", read("message")]
+      ];
+      const details = fields
+        .filter(([, value]) => value)
+        .map(([label, value]) => `${label} : ${value}`);
+      const message = [
+        "Bonjour Detailing Factory, je souhaite prendre rendez-vous.",
+        ...details
+      ].join("\n");
+
+      const url = new URL(destination);
+      url.searchParams.set("text", message);
+      window.location.assign(url.toString());
+    });
+
+    if (fallback instanceof HTMLElement) fallback.hidden = true;
+    form.hidden = false;
+  }
+</script>

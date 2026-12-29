@@ -25,6 +25,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
+  scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom));
 }
 
 body {
@@ -90,6 +91,7 @@ textarea:focus-visible {
   padding: 12px clamp(18px, 4vw, 46px);
   border-bottom: 1px solid var(--line);
   background: rgba(8, 9, 9, 0.72);
+  -webkit-backdrop-filter: blur(22px) saturate(130%);
   backdrop-filter: blur(22px) saturate(130%);
 }
 
@@ -271,6 +273,7 @@ textarea:focus-visible {
     rgba(11, 12, 12, 0.74);
   padding: 26px;
   box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
 
@@ -415,6 +418,7 @@ p {
   padding: 9px 13px;
   border-radius: 999px;
   font-size: 0.84rem;
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
 
@@ -748,6 +752,7 @@ a.card:hover {
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
 
@@ -971,6 +976,7 @@ a.card:hover {
 }
 
 .field {
+  min-width: 0;
   display: grid;
   gap: 8px;
   color: var(--soft);
@@ -979,6 +985,8 @@ a.card:hover {
 .field input,
 .field select,
 .field textarea {
+  min-width: 0;
+  width: 100%;
   min-height: 50px;
   border: 1px solid var(--line);
   background: #090b0a;
@@ -1582,6 +1590,7 @@ a.card:hover {
     width: 100%;
     border: 0;
     background: rgba(0, 0, 0, 0.66);
+    -webkit-backdrop-filter: blur(3px);
     backdrop-filter: blur(3px);
   }
 
@@ -2035,6 +2044,7 @@ a.card:hover {
     border-top: 1px solid var(--line-strong);
     background: rgba(8, 9, 9, 0.96);
     box-shadow: 0 -14px 36px rgba(0, 0, 0, 0.42);
+    -webkit-backdrop-filter: blur(20px) saturate(130%);
     backdrop-filter: blur(20px) saturate(130%);
   }
 
