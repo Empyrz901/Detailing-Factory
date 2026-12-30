@@ -1,0 +1,53 @@
+---
+import ComparisonPhoto from "./ComparisonPhoto.astro";
+import { cases } from "@/data/site";
+---
+<div class="workshop" aria-label="Avant et après à l’atelier" role="group">
+  {cases.map((item, index) => (
+    <div class="comparison" data-before-after data-caption={item.car} hidden={index !== 0}>
+      <ComparisonPhoto src={item.after} alt={`${item.car} après intervention`} featured={index === 0} />
+      <div class="ba-before">
+        <ComparisonPhoto src={item.before} alt={`${item.car} avant intervention`} featured={index === 0} />
+      </div>
+      <div class="divider" aria-hidden="true">
+        <span class="handle">
+          <svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5m6-10 5 5-5 5" /></svg>
+        </span>
+        <span class="original">Avant</span>
+        <span class="finished">Après</span>
+      </div>
+      <input type="range" min="0" max="100" value="36" aria-label={`Comparer avant et après : ${item.car}. Glisser vers la gauche pour voir le résultat.`} />
+    </div>
+  ))}
+  <div class="work-switch" hidden>
+    <button type="button" aria-label="Réalisation précédente">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+    </button>
+    <span aria-live="polite">{cases[0].car}</span>
+    <button type="button" aria-label="Réalisation suivante">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  const workshop = document.querySelector(".workshop");
+  if (workshop) {
+    const slides = workshop.querySelectorAll<HTMLElement>(".comparison");
+    const controls = workshop.querySelector<HTMLElement>(".work-switch")!;
+    const caption = controls.querySelector("span")!;
+    const [previous, next] = controls.querySelectorAll("button");
+    let current = 0;
+
+    function changeSlide(step: number) {
+      slides[current].hidden = true;
+      current = (current + step + slides.length) % slides.length;
+      slides[current].hidden = false;
+      caption.textContent = slides[current].dataset.caption!;
+    }
+
+    previous.addEventListener("click", () => changeSlide(-1));
+    next.addEventListener("click", () => changeSlide(1));
+    controls.hidden = false;
+  }
+</script>

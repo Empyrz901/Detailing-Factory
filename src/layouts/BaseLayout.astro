@@ -24,7 +24,6 @@ const breadcrumbs = currentService && {
 };
 const socialImageUrl = new URL("/images/partage-detailing-factory.webp", Astro.site);
 const heroImages = {
-  "/": "/images/hero-home.webp",
   "/lavage-exterieur/": "/images/hero-wash.webp",
   "/tarifs/": "/images/hero-tariffs.webp"
 };
@@ -130,7 +129,7 @@ const isCurrent = (href: string) => {
     {isIndexable && <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)}></script>}
     {isIndexable && breadcrumbs && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)}></script>}
   </head>
-  <body>
+  <body class:list={{ "home-page": currentPath === "/" }}>
     <header class="site-header">
       <a class="brand" href="/">
         <span class="brand-mark">DF</span>
@@ -163,7 +162,7 @@ const isCurrent = (href: string) => {
         <a href="/conditions/">Conditions de réservation</a>
       </div>
     </footer>
-    <a class="floating-email" href={`mailto:${business.email}`} aria-label="Contacter Detailing Factory par email">Email</a>
+    {currentPath !== "/" && <a class="floating-email" href={`mailto:${business.email}`} aria-label="Contacter Detailing Factory par email">Email</a>}
     <nav class="mobile-bottom-nav" aria-label="Navigation mobile">
       <a href="/" aria-current={isCurrent("/") ? "page" : undefined}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V21h-6v-6H9v6H3Z" /></svg>

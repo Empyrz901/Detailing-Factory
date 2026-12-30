@@ -1,117 +1,75 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import SectionTitle from "@/components/SectionTitle.astro";
-import BeforeAfter from "@/components/BeforeAfter.astro";
-import { business, services, cases, faqs, whatsappUrl } from "@/data/site";
+import WorkshopSlider from "@/components/WorkshopSlider.astro";
+import { business, services, faqs, polishingPrices, whatsappUrl } from "@/data/site";
+import "../styles/home.css";
+
+const quoteUrl = whatsappUrl("Bonjour Detailing Factory, je souhaite un devis. Je peux envoyer des photos de mon véhicule.");
 ---
-
 <BaseLayout description="Detailing auto à Yverdon-les-Bains, dans le canton de Vaud. Lavage extérieur, nettoyage intérieur, polissage et protection céramique à l’atelier sur rendez-vous.">
-  <section class="hero home-hero">
-    <div class="hero-layout">
-      <div class="hero-inner">
-        <p class="eyebrow">Lavage · Polissage · Protection céramique</p>
-        <h1>Detailing automobile <span>à Yverdon-les-Bains</span></h1>
-        <p class="hero-tagline">Propre. Brillante. Protégée.</p>
-        <p class="lead">Lavage extérieur, nettoyage intérieur, polissage et protection céramique dans notre atelier à Yverdon-les-Bains. Devis personnalisé sur photos, sur rendez-vous.</p>
-        <div class="hero-actions">
-          <a class="button" href={whatsappUrl("Bonjour Detailing Factory, je souhaite un devis. Je peux envoyer des photos de mon véhicule.")}>Demander un devis</a>
-          <a class="button secondary" href="/realisations/">Voir les résultats</a>
-        </div>
+  <section class="workshop-hero">
+    <div class="workshop-copy">
+      <h1>Detailing auto <br />à Yverdon-les-Bains</h1>
+      <p>Lavage à la main, nettoyage intérieur, polissage et protection céramique sur rendez-vous.</p>
+      <div class="workshop-actions">
+        <a class="quote-link" href={quoteUrl}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2a9.8 9.8 0 0 0-8.5 14.7L2 22l5.4-1.4A9.8 9.8 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path fill="currentColor" d="M8 6.6c.3-.3.9-.3 1.2-.3s.5.2.6.5l1.1 2.5c.2.5-.5 1.1-1 1.7.8 1.7 2.2 3 4 3.7l1.2-1.4c.2-.2.4-.2.7-.1l2.4 1.2c.4.2.2 1.3-.1 1.9-.6 1.1-2 1.6-3.3 1.3-4.2-1-8.1-5.2-8.1-8.3 0-1 .5-2.1 1.3-2.7Z"/>
+          </svg>
+          Demander un devis
+        </a>
+        <a class="work-link" href="/realisations/">Voir les réalisations <span aria-hidden="true">↗</span></a>
       </div>
-      <aside class="hero-panel" aria-label="Prestation phare">
-        <span>Prestation phare</span>
-        <strong>Polissage en une étape</strong>
-        <p>Correction légère et brillance intense.</p>
-        <div><small>À partir de</small><b>450 CHF</b></div>
-      </aside>
+    </div>
+    <WorkshopSlider />
+  </section>
+
+  <section class="atelier-section" aria-labelledby="prestations">
+    <div class="service-heading">
+      <h2 id="prestations">Nos prestations</h2>
+      <a class="work-link" href="/tarifs/">Voir les tarifs <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="service-photos">
+      {services.map((service) => (
+        <a href={service.href}>
+          <img src={service.image} alt="" width="640" height="820" loading="lazy" />
+          <h3>{service.title}</h3>
+          <p>{service.text}</p>
+        </a>
+      ))}
     </div>
   </section>
 
-  <section class="intro-strip" aria-label="Informations essentielles">
-    <div class="section-inner">
-      <div><span>01</span><strong>Sur rendez-vous</strong></div>
-      <div><span>02</span><strong>Dans notre atelier à Yverdon-les-Bains</strong></div>
-      <div><span>03</span><strong>Devis sur photos</strong></div>
+  <section class="atelier-section studio">
+    <img src={business.locationImage} width="1400" height="772" alt="L’atelier partenaire Auto Center à Yverdon-les-Bains" loading="lazy" />
+    <div>
+      <h2>L’atelier à Yverdon-les-Bains</h2>
+      <p>Nous vous accueillons sur rendez-vous à Yverdon-les-Bains, au cœur du Nord vaudois. Avant de commencer, nous examinons avec vous les défauts de la carrosserie et l’état de l’habitacle.</p>
+      <p>Sur la Jeep noire, les rayures autour de l’emblème se voient surtout sous la lumière de l’atelier. Le polissage les a atténuées. Pour une rayure profonde, nous évaluons ce que le polissage peut corriger avant de vous proposer un devis.</p>
+      <a class="work-link" href="/polissage/">{polishingPrices[1].service} dès {polishingPrices[1].citadine} CHF <span aria-hidden="true">↗</span></a>
+      <a class="work-link" href={business.mapUrl}>{business.address} <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
-  <section class="section">
-    <div class="section-inner">
-      <SectionTitle eyebrow="Prestations" title="Prestations de detailing automobile" />
-      <div class="grid two">
-        {services.map((service) => (
-          <a class="card" href={service.href}>
-            <h3>{service.title}</h3>
-            <p>{service.text}</p>
-          </a>
-        ))}
-      </div>
-      <div class="actions"><a class="button secondary" href="/tarifs/">Voir tous les tarifs</a></div>
+  <section class="atelier-section questions">
+    <h2>Questions fréquentes</h2>
+    <div>
+      {faqs.map((item) => (
+        <details>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+          {item.href && <a class="work-link" href={item.href}>{item.linkText}</a>}
+        </details>
+      ))}
     </div>
   </section>
 
-  <section class="section alt">
-    <div class="section-inner">
-      <SectionTitle
-        eyebrow="Detailing automobile"
-        title="Une préparation adaptée à chaque véhicule"
-        text="Notre atelier de detailing se trouve à Yverdon-les-Bains, au cœur du Nord vaudois. Sur rendez-vous, nous examinons votre véhicule avec vous pour choisir les soins adaptés."
-      />
-      <div class="grid three editorial-grid">
-        <article class="card">
-          <h3>Nettoyer sans négliger les détails</h3>
-          <p>Un entretien extérieur commence par un lavage méthodique de la carrosserie, des jantes et des zones exposées aux salissures. Pour l’habitacle, le travail peut comprendre l’aspiration, le nettoyage des surfaces, des vitres, des tapis et des textiles. La formule est choisie selon l’usage du véhicule et son état réel.</p>
-        </article>
-        <article class="card">
-          <h3>Corriger la finition</h3>
-          <p>Le polissage sert à atténuer le voile terne, les tourbillons et une partie des micro-rayures. Une inspection permet de choisir entre une remise en brillance, un polissage en une étape ou une correction en deux étapes. Les défauts profonds sont signalés avant l’intervention afin de fixer un objectif réaliste.</p>
-        </article>
-        <article class="card">
-          <h3>Protéger le résultat</h3>
-          <p>Après la préparation, une protection céramique peut faciliter l’entretien courant et renforcer le comportement hydrophobe de la carrosserie. Sa durabilité dépend de la formule, de la préparation et du suivi. Nous expliquons les précautions utiles pour conserver une finition propre et régulière dans le temps.</p>
-        </article>
-      </div>
+  <section class="atelier-section estimate">
+    <div>
+      <h2>Un devis sur photos</h2>
+      <p>Envoyez trois à cinq photos avec le modèle de votre véhicule, la prestation souhaitée et votre commune. Nous vous répondrons sur WhatsApp.</p>
     </div>
-  </section>
-
-  <section class="section">
-    <div class="section-inner">
-      <SectionTitle eyebrow="Avant / Après" title="Résultats de polissage et nettoyage intérieur" text="Faites glisser le curseur pour comparer." />
-      <div class="showcase-stack">
-        {cases.map((item) => <BeforeAfter item={item} />)}
-      </div>
-      <div class="actions"><a class="button secondary" href="/realisations/">Toutes les réalisations</a></div>
-    </div>
-  </section>
-
-  <section class="section alt">
-    <div class="section-inner">
-      <SectionTitle
-        eyebrow="Questions fréquentes"
-        title="Questions sur le detailing automobile"
-        text="Préparez votre visite à l’atelier et demandez une estimation avant de vous déplacer."
-      />
-      <div class="grid two faq-grid">
-        {faqs.map((item) => (
-          <article class="card">
-            <h3>{item.q}</h3>
-            <p>{item.a}</p>
-            {item.href && <a href={item.href}>{item.linkText}</a>}
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-inner split">
-      <SectionTitle eyebrow="Un tarif précis ?" title="Envoyez quelques photos" text="Indiquez le modèle, la prestation souhaitée et votre commune." />
-      <div class="card compact-cta">
-        <h3>{business.address}</h3>
-        <p><strong>{business.partner}</strong></p>
-        <p>Nous vous répondons avec une recommandation et une estimation adaptées au véhicule.</p>
-        <a class="button" href={whatsappUrl("Bonjour Detailing Factory, je souhaite une estimation. Voici mon véhicule et les photos :")}>Écrire sur WhatsApp</a>
-      </div>
-    </div>
+    <a class="quote-link" href={quoteUrl}>Écrire sur WhatsApp</a>
   </section>
 </BaseLayout>

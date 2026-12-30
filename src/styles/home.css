@@ -1,0 +1,587 @@
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/instrument-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+.home-page {
+  --gutter: max(6vw, (100vw - 1500px) / 2);
+  --gold: #e0ba72;
+  --text: #faf9f6;
+  --bg: #090a0b;
+  background: var(--bg);
+  font-family: "Instrument Sans", Arial, sans-serif;
+}
+
+.home-page .site-header {
+  padding-inline: var(--gutter);
+  background: #090a0b;
+}
+
+.home-page .brand {
+  gap: 19px;
+  letter-spacing: -0.025em;
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.home-page .brand-mark {
+  font: italic 900 2rem/1 Arial, sans-serif;
+  letter-spacing: -0.12em;
+  width: auto;
+  color: var(--gold);
+  background: none;
+  box-shadow: none;
+  border: 0;
+  transform: skew(-8deg);
+}
+
+.home-page .brand-name {
+  gap: 0.25em;
+  display: flex;
+}
+
+.home-page .main-nav {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #e3e3df;
+}
+
+.home-page .nav-cta,
+.home-page .button,
+.quote-link {
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  text-transform: none;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.home-page .nav-cta {
+  color: var(--gold);
+  background: transparent;
+  border: 1px solid currentColor;
+  font-size: 0.95rem;
+}
+
+.home-page .nav-cta:hover {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+@media (min-width: 981px) {
+  .home-page .site-header {
+    min-height: 82px;
+  }
+
+  .home-page .main-nav {
+    flex: 1;
+    gap: clamp(16px, 2.5vw, 46px);
+  }
+
+  .home-page .main-nav a:first-child,
+  .home-page .nav-cta {
+    margin-left: auto;
+  }
+}
+
+.workshop-hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: clamp(510px, 44vw, 800px);
+  isolation: isolate;
+  background: #060708;
+  overflow: hidden;
+}
+
+.workshop-copy {
+  margin-left: var(--gutter);
+  width: min(46%, 810px);
+  padding-block: 72px;
+  z-index: 1;
+}
+
+.workshop-copy h1,
+.atelier-section h2 {
+  font-weight: 600;
+  letter-spacing: -0.048em;
+  text-transform: none;
+  line-height: 1.04;
+  color: var(--text);
+}
+
+.workshop-copy h1 {
+  font-size: min(5.1vw, 5.65rem);
+}
+
+.workshop-copy p {
+  max-width: 26em;
+  margin: 26px 0 34px;
+  color: #dededc;
+  font-size: clamp(1.05rem, 1.36vw, 1.45rem);
+  line-height: 1.52;
+}
+
+.workshop-actions,
+.quote-link,
+.work-link {
+  display: flex;
+  align-items: center;
+}
+
+.workshop-actions {
+  gap: clamp(22px, 2.4vw, 44px);
+  width: fit-content;
+}
+
+.quote-link {
+  justify-content: center;
+  gap: 10px;
+  background: var(--gold);
+  color: #0d0d0c;
+  min-height: 55px;
+  padding: 0 24px;
+  font-size: 1.02rem;
+  transition: background 180ms ease;
+}
+
+.quote-link:hover {
+  background: #f2d399;
+}
+
+.quote-link svg {
+  width: 22px;
+  height: 22px;
+}
+
+.work-link {
+  width: fit-content;
+  min-height: 44px;
+  font-weight: 550;
+  gap: 10px;
+}
+
+.work-link span {
+  color: var(--gold);
+  font-size: 1.35em;
+}
+
+.work-link:hover,
+.service-photos a:hover h3,
+.questions summary:hover {
+  color: var(--gold);
+}
+
+/* The photograph extends behind the copy, with the entire exposed surface draggable. */
+.workshop {
+  position: absolute;
+  inset: 0 0 0 34%;
+  isolation: isolate;
+  --start: 0.29;
+  --end: 0.96;
+}
+
+/* Keep the range and the clipping edge on the same part of the image. */
+.comparison {
+  --edge: calc(100% * var(--start) + var(--split, 36%) * (var(--end) - var(--start)));
+}
+
+.comparison .ba-before {
+  clip-path: inset(0 calc(100% - var(--edge)) 0 0);
+}
+
+.comparison,
+.comparison img,
+.workshop::after,
+.comparison input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.comparison img {
+  object-fit: cover;
+  object-position: 50% 47%;
+}
+
+.comparison .ba-before::after {
+  display: none;
+}
+
+.workshop::after {
+  content: "";
+  background:
+    linear-gradient(90deg, #060708, rgba(6,7,8,.78) 20%, transparent 54%),
+    linear-gradient(0deg, rgba(6,7,8,.88), transparent 21%);
+  pointer-events: none;
+}
+
+.comparison input {
+  left: calc(100% * var(--start));
+  width: calc(100% * (var(--end) - var(--start)));
+  z-index: 2;
+  opacity: 0;
+  margin: 0;
+  cursor: ew-resize;
+  touch-action: pan-y pinch-zoom;
+}
+
+.divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--edge);
+  width: 1px;
+  background: linear-gradient(var(--gold) 76%, transparent calc(100% - 75px));
+  z-index: 1;
+  pointer-events: none;
+}
+
+.handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #080909;
+  box-shadow: 0 2px 18px rgba(0,0,0,.35);
+}
+
+.comparison:focus-within .handle {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+.workshop svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.original,
+.finished {
+  position: absolute;
+  top: 8%;
+  transform: translateY(-50%);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-shadow: 0 1px 5px black, 0 1px 16px black;
+}
+
+.original { right: 18px; }
+.finished { left: 18px; }
+
+.work-switch:not([hidden]) {
+  position: absolute;
+  bottom: 28px;
+  right: var(--gutter);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.94rem;
+  font-weight: 550;
+  text-shadow: 0 1px 6px black;
+}
+
+.work-switch span {
+  min-width: 9.5em;
+  text-align: center;
+}
+
+.work-switch button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #ffffff70;
+  background: #08090955;
+  display: grid;
+  place-items: center;
+  color: white;
+  cursor: pointer;
+}
+
+.work-switch button:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.work-switch svg {
+  width: 18px;
+  height: 18px;
+}
+
+.atelier-section {
+  margin-inline: var(--gutter);
+  padding-block: clamp(46px, 4vw, 80px);
+  border-bottom: 1px solid var(--line);
+}
+
+.atelier-section h2 {
+  font-size: clamp(2.25rem, 3.5vw, 4.25rem);
+}
+
+.service-heading,
+.estimate {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.service-heading {
+  margin-bottom: 24px;
+}
+
+.service-photos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.7vw, 32px);
+}
+
+.service-photos img {
+  aspect-ratio: 1.26;
+  height: auto;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.service-photos h3 {
+  font-size: clamp(1.25rem, 1.62vw, 2rem);
+  letter-spacing: -0.035em;
+  font-weight: 570;
+  margin: 20px 0 8px;
+}
+
+.atelier-section p {
+  margin: 16px 0;
+  color: #bbbcbf;
+  line-height: 1.6;
+  font-size: 1.06rem;
+  max-width: 60ch;
+}
+
+.service-photos p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.studio,
+.questions {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 6vw;
+  align-items: center;
+}
+
+.studio h2 {
+  text-wrap: balance;
+}
+
+.studio img {
+  height: 100%;
+  max-height: 450px;
+  object-fit: cover;
+}
+
+.questions {
+  align-items: start;
+}
+
+.questions details {
+  border-bottom: 1px solid var(--line);
+  padding-block: 18px;
+}
+
+.questions summary {
+  cursor: pointer;
+  text-wrap: pretty;
+  font-size: 1.14rem;
+  font-weight: 540;
+}
+
+.questions a,
+.studio a {
+  color: var(--gold);
+}
+
+.estimate p {
+  margin-bottom: 0;
+}
+
+@media (max-width: 980px) {
+  .service-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 32px;
+  }
+
+  .workshop-actions {
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+
+  .workshop-copy p {
+    max-width: 88%;
+  }
+
+  .estimate {
+    align-items: start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 760px) {
+  .home-page {
+    --gutter: 5vw;
+  }
+
+  .home-page .brand {
+    font-size: 1rem;
+  }
+
+  .workshop-hero {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .workshop-copy {
+    width: 100%;
+    margin: 0;
+    padding: 36px var(--gutter) 0;
+  }
+
+  .workshop-copy h1 {
+    font-size: min(9.8vw, 3.5rem);
+  }
+
+  .workshop-copy p {
+    max-width: 26em;
+    font-size: 1rem;
+    margin: 16px 0 20px;
+  }
+
+  .workshop-actions {
+    gap: 4vw;
+  }
+
+  .quote-link {
+    min-height: 49px;
+    padding: 0 16px;
+    gap: 8px;
+    font-size: 0.95rem;
+  }
+
+  .work-link {
+    font-size: 0.94rem;
+    gap: 6px;
+  }
+
+  .workshop {
+    --start: 0.09;
+    --end: 0.91;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(320px, 100vw, 510px);
+    margin-top: 12px;
+  }
+
+  .workshop::after {
+    background: linear-gradient(#060708, transparent 22%, transparent 70%, #090a0b);
+  }
+
+  .divider {
+    background: linear-gradient(transparent, var(--gold) 12%, var(--gold) 71%, transparent calc(100% - 56px));
+  }
+
+  .original,
+  .finished {
+    top: 50%;
+    padding: 3px 7px;
+    background: #07090b9c;
+    border-radius: 4px;
+    font-size: 0.84rem;
+  }
+
+  .original { right: 36px; }
+  .finished { left: 36px; }
+
+  .work-switch:not([hidden]) {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: 12px;
+    width: max-content;
+  }
+
+  .service-heading {
+    margin-bottom: 20px;
+    gap: 8px;
+  }
+
+  .atelier-section h2 {
+    font-size: clamp(1.65rem, 7vw, 2.4rem);
+  }
+
+  .studio,
+  .questions {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .studio img {
+    height: auto;
+  }
+
+  .questions summary {
+    font-size: 1.04rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .workshop-actions .work-link {
+    display: none;
+  }
+
+  .workshop-copy p {
+    text-wrap: balance;
+  }
+
+  .workshop-copy {
+    padding-top: 28px;
+  }
+
+  .home-page .mobile-bottom-nav .mobile-whatsapp::before {
+    background: var(--gold);
+    border-color: var(--bg);
+  }
+
+  .home-page .mobile-bottom-nav .mobile-whatsapp svg {
+    color: var(--bg);
+  }
+
+  .service-heading .work-link {
+    white-space: nowrap;
+  }
+
+  .service-photos h3 {
+    margin-top: 12px;
+    font-size: clamp(1rem, 4.6vw, 1.25rem);
+  }
+
+  .service-photos p {
+    display: none;
+  }
+}

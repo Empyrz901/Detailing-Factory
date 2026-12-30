@@ -30,21 +30,25 @@ export const business = {
 export const services = [
   {
     title: "Lavage extérieur",
+    image: "/images/realisations/polissage/carrosserie-bleue-finition-apres-sm.webp",
     text: "Entretien express ou nettoyage complet.",
     href: "/lavage-exterieur/"
   },
   {
     title: "Detailing intérieur",
+    image: "/images/realisations/interieur/habitacle-cuir-marron-vue-ensemble-sm.webp",
     text: "Habitacle, sièges, tapis et surfaces.",
     href: "/interieur/"
   },
   {
     title: "Polissage",
+    image: "/images/realisations/polissage/carrosserie-bleue-polissage-aile-sm.webp",
     text: "Brillance et correction des micro-rayures.",
     href: "/polissage/"
   },
   {
     title: "Protection céramique",
+    image: "/images/realisations/polissage/carrosserie-noire-brillance-finale-sm.webp",
     text: "Protection céramique durable de la carrosserie.",
     href: "/protection/"
   }
