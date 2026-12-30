@@ -1,5 +1,7 @@
 ---
 import "../styles/global.css";
+import "../styles/home.css";
+import "../styles/site.css";
 import { business, services, whatsappUrl } from "@/data/site";
 
 const {
@@ -129,7 +131,7 @@ const isCurrent = (href: string) => {
     {isIndexable && <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)}></script>}
     {isIndexable && breadcrumbs && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)}></script>}
   </head>
-  <body class:list={{ "home-page": currentPath === "/" }}>
+  <body class:list={["home-page", { "interior-page": currentPath !== "/" }]}>
     <header class="site-header">
       <a class="brand" href="/">
         <span class="brand-mark">DF</span>

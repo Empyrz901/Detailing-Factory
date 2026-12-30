@@ -1,0 +1,100 @@
+.interior-page {
+  background: var(--bg);
+}
+
+.interior-page h1,
+.interior-page h2,
+.interior-page .section-title h1 {
+  color: var(--text);
+  font-weight: 600;
+  letter-spacing: -0.048em;
+  line-height: 1.08;
+  text-transform: none;
+}
+
+.interior-page h1 {
+  font-size: clamp(2.8rem, 5.1vw, 5.65rem);
+  overflow-wrap: anywhere;
+}
+
+.interior-page h2,
+.interior-page .section-title h1 {
+  font-size: clamp(2rem, 3.5vw, 4.25rem);
+}
+
+.interior-page h3 {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.interior-page .eyebrow {
+  color: var(--gold);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.interior-page .section.alt {
+  background: #101113;
+}
+
+.interior-page .card,
+.interior-page .hero-panel,
+.interior-page .tariff-panel,
+.interior-page .price-table,
+.interior-page .before-after {
+  border-color: rgba(250, 249, 246, 0.14);
+  background: #111315;
+  box-shadow: none;
+}
+
+.interior-page .card,
+.interior-page .hero-panel,
+.interior-page .tariff-panel {
+  border-radius: 6px;
+}
+
+.interior-page .button {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #0d0d0c;
+  font-size: 0.95rem;
+}
+
+.interior-page .button.secondary {
+  background: transparent;
+  border-color: rgba(250, 249, 246, 0.3);
+  color: var(--text);
+}
+
+.interior-page .intro-strip {
+  background: #101113;
+}
+
+.interior-page .intro-strip span {
+  color: var(--gold);
+}
+
+.interior-page .floating-email {
+  border-radius: 6px;
+  background: var(--gold);
+  color: #0d0d0c;
+  box-shadow: none;
+}
+
+@media (max-width: 560px) {
+  .interior-page .section-title {
+    text-align: left;
+  }
+
+  .interior-page .section-title h1,
+  .interior-page .section-title h2,
+  .interior-page .section-title p {
+    margin-inline: 0;
+  }
+
+  .interior-page h1 {
+    font-size: clamp(2.35rem, 10vw, 3.5rem);
+  }
+}
